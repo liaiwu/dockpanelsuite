@@ -37,7 +37,16 @@ namespace WeifenLuo.WinFormsUI.Docking
             if (toolStrip == null)
                 return;
 
-            _stripBefore[toolStrip] = new KeyValuePair<ToolStripRenderMode, ToolStripRenderer>(toolStrip.RenderMode, toolStrip.Renderer);
+            // LAW 2026-12-24: _stripBefore 的键是强引用且只加不减（全文件只有 CleanUp() 会 Clear，
+            // 而那是切主题/退程序才走），所以每个被应用过主题的 ToolStrip 连同它挂的事件闭包都被主题
+            // 对象永久扣住——SdiWorkspaceWindow 的 TabPage 右键菜单就是这一类，关掉的窗口因此回不来。
+            // 被应用对象 Dispose 时把键摘掉。ContainsKey 守卫必需：ApplyTheme 会被重复调用
+            // （TabPageContextMenuStrip setter 与主题切换都会走到），否则会一次次累加订阅。
+            if (!_stripBefore.ContainsKey(toolStrip))
+            {
+                _stripBefore[toolStrip] = new KeyValuePair<ToolStripRenderMode, ToolStripRenderer>(toolStrip.RenderMode, toolStrip.Renderer);
+                toolStrip.Disposed += delegate { _stripBefore.Remove(toolStrip); };
+            }
             if(ToolStripRenderer != null)
                 toolStrip.Renderer = ToolStripRenderer;
 
