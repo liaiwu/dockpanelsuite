@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <PackageId>DockPanelSuite</PackageId>
-    <PackageVersion>3.1.1</PackageVersion>
-    <FileVersion>3.1.1.0</FileVersion>
+    <PackageVersion>3.1.1.2</PackageVersion>
+    <FileVersion>3.1.1.2</FileVersion>
     <Authors>Weifen Luo and other contributors</Authors>
     <Description>The docking library for .Net Windows Forms development which mimics Visual Studio .Net.</Description>
     <Copyright>(C) 2007-2020 Weifen Luo and other contributors</Copyright>
@@ -20,7 +20,7 @@
       Visual Studio 2013 Themes: https://www.nuget.org/packages/DockPanelSuite.ThemeVS2013/
       Visual Studio 2015 Themes: https://www.nuget.org/packages/DockPanelSuite.ThemeVS2015/
     </PackageReleaseNotes>
-    <TargetFrameworks>netcoreapp3.1;net40;net35</TargetFrameworks>
+    <TargetFrameworks>net6.0-windows;net462;net40;net35</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
     <StartupObject />
     <RootNamespace>WeifenLuo.WinFormsUI</RootNamespace>
